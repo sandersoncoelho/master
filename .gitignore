@@ -14,7 +14,6 @@ dataset_904/
 dataset_backup.tar.xz
 deepwing.py
 generate_graphs.py
-generate_tps.py
 image_processing.py
 images/
 json_annotation.py
