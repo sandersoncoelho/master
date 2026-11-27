@@ -1,6 +1,6 @@
 import cv2
 from pathlib import Path
-from ultralytics import YOLO
+# from ultralytics import YOLO
 
 def predict_landmarks(model_path, image_path, output_image_path):
     # Load the YOLO model
@@ -68,5 +68,5 @@ def main():
 
 # main()
         
-import ultralytics
-ultralytics.checks()
+# import ultralytics
+# ultralytics.checks()

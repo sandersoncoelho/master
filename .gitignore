@@ -21,7 +21,6 @@ keras/
 labelme/
 lib_issues.txt
 main.py
-master/
 move_valid_images.py
 obj_npy.zip
 obj_npy/
