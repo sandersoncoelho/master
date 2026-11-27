@@ -23,7 +23,6 @@ labelme/
 lib_issues.txt
 main.py
 master/
-metrics_analysis.py
 move_valid_images.py
 obj_npy.zip
 obj_npy/
