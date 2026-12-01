@@ -1,11 +1,9 @@
 import cv2
 from pathlib import Path
-# from ultralytics import YOLO
+from file_utils import getFilenames
+from ultralytics import YOLO
 
-def predict_landmarks(model_path, image_path, output_image_path):
-    # Load the YOLO model
-    model = YOLO(model_path)
-
+def predict_landmarks(model, image_path, output_directory):
     # Read the image
     image = cv2.imread(image_path)
 
@@ -43,8 +41,11 @@ def predict_landmarks(model_path, image_path, output_image_path):
         landmark_number += 1
 
     # Save the annotated image
+    output_image_path = f'{output_directory}{Path(output_image_path).stem}.jpg'
     cv2.imwrite(output_image_path, image)
-    generate_tps(image_path, sorted_coords, 0, "output.tps")
+
+    return sorted_coords
+    # generate_tps(image_path, sorted_coords, 0, "output.tps")
 
 
 def generate_tps(image_path, coords, ID, output_tps_path):
@@ -55,18 +56,38 @@ def generate_tps(image_path, coords, ID, output_tps_path):
         f.write(f"IMAGE={image_path}\n")
         f.write(f"ID={ID}\n")
 
+class ImageAnnotationTps:
+    def __init__(self, filename, coords):
+        self.filename = filename
+        self.coords = coords
+
+    def __str__(self):
+        return f'ImageAnnotation(filename={self.filename}, coords={self.coords})'
+
 def main():
     coords = [(14, 38), (3, 67), (5, 7), (5, 10)]
     image_path = "01_Apis_cerana.jpg"
     ID=0
 
-    # generate_tps(image_path, coords, ID, "output.tps")
-    landmark = 1
-    for x, y in coords:
-        print(f"Coordinate: {x}, {y}, landmark: {landmark}")
-        landmark += 1
+    # Load the YOLO model
+    model = YOLO("/content/best.pt")
 
-# main()
+    input_directory = "./images/augmentation"
+    extensions = ["/*.png"]
+    output_directory = "./images/result"
+    filenames = getFilenames(input_directory, extensions)
+
+    for input_image_path in filenames:
+        print(f"Processing image: {input_image_path}")
+        sorted_coords = predict_landmarks(model, input_image_path, output_directory)
+
+    # generate_tps(image_path, coords, ID, "output.tps")
+    # landmark = 1
+    # for x, y in coords:
+    #     print(f"Coordinate: {x}, {y}, landmark: {landmark}")
+    #     landmark += 1
+
+main()
         
 # import ultralytics
 # ultralytics.checks()

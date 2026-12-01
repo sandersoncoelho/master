@@ -9,7 +9,6 @@ boundingBox.txt
 calculate_hausdorff.py
 darknet/
 data_augmentation.py
-data_augmentation_safe.py
 dataset_904/
 dataset_backup.tar.xz
 deepwing.py
