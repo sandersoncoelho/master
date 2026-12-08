@@ -1,3 +1,7 @@
+"""
+This function generates a TPS file containing the coordinates of the detected landmarks for each image.
+"""
+
 import json
 import os
 import matplotlib.pyplot as plt

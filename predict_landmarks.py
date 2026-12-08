@@ -1,3 +1,11 @@
+"""
+predict_landmarks.py
+
+This script uses a YOLO model to predict landmarks in images, annotate the images with the detected landmarks,
+and save the results. It also generates a TPS file containing the coordinates of the detected landmarks
+for each image.
+"""
+
 import cv2
 from pathlib import Path
 from file_utils import getFilenames
