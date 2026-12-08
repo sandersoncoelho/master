@@ -49,7 +49,7 @@ def predict_landmarks(model, image_path, output_directory):
         landmark_number += 1
 
     # Save the annotated image
-    output_image_path = f'{output_directory}{Path(output_image_path).stem}.jpg'
+    output_image_path = f'{output_directory}/{Path(image_path).stem}.jpg'
     cv2.imwrite(output_image_path, image)
 
     return sorted_coords
