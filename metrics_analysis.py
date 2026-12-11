@@ -6,6 +6,8 @@ import json
 import os
 import matplotlib.pyplot as plt
 
+OUTPUT_METRICS_DIRECTORY = './output/metrics'
+
 class ImageAnnotation:
     def __init__(self, filename, coords):
         self.filename = filename
@@ -31,6 +33,7 @@ def read_manual_landmarks(annotationFile):
                 region['y'],
                 region['width'],
                 region['height']))
+        # Sort the coordinates by x and then by y
         sorted_coords = sorted(coords, key=lambda p: (p[0], p[1]))
         imageAnnotations.append(ImageAnnotation(filename, sorted_coords))
     
@@ -66,7 +69,7 @@ def read_tps_file(tpsFile):
 
             # Reading the image filename
             if lines[i].startswith("IMAGE="):
-                image_filename = lines[i].split("=", 1)[1]
+                image_filename = lines[i].split("=", 1)[1].replace('\n', '')
                 i += 1
             else:
                 raise ValueError("IMAGE não encontrada no arquivo TPS.")
@@ -79,23 +82,50 @@ def read_tps_file(tpsFile):
             annotation = ImageAnnotation(image_filename, coords)
             annotations.append(annotation)
 
-    return annotations
+    sorted_annotations = sorted(annotations, key=lambda a: a.filename)
+    return sorted_annotations
 
-def calculate_mrse(ground_truth_coords, prediction_coords):
-    if len(ground_truth_coords) != len(prediction_coords):
-        print('Quantity of ground truth coordinates and prediction coordinates do not match.')
+def calculate_mrse(groundTruthAnnotations, predictionAnnotations):
+    if len(groundTruthAnnotations) != len(predictionAnnotations):
+        print('Quantity of ground truth annotations and prediction annotations do not match.')
         return
     
+    matching_annotations = find_matching_annotations(groundTruthAnnotations, predictionAnnotations)
     d = lambda p1, p2: ((p1[0] - p2[0]) ** 2 + (p1[1] - p2[1]) ** 2) ** 0.5
-    k = len(ground_truth_coords)
     s = 0
+    k = 0
+    
+    for gt_annotation, pred_annotation in matching_annotations:
+        gt_coords = sorted(gt_annotation.coords, key=lambda p: (p[0], p[1]))
+        pred_coords = sorted(pred_annotation.coords, key=lambda p: (p[0], p[1]))
 
-    for i in range(0, k):
-        s += d(ground_truth_coords[i], prediction_coords[i])
+        if len(gt_coords) != len(pred_coords):
+            print(f'Quantity of ground truth coordinates and prediction coordinates do not match for image {gt_annotation.filename}.')
+            continue
+        
+        k += len(gt_coords)
+        
+        for i in range(len(gt_coords)):
+            s += d(gt_coords[i], pred_coords[i])
 
+        plot_landmarks(gt_coords, pred_coords, f'{OUTPUT_METRICS_DIRECTORY}/{gt_annotation.filename}')
+    
+    if k == 0:
+        print('No matching annotations found.')
+        return
+    
     return (s / k)
 
-def plot_landmarks(ground_truth_coords, prediction_coords):
+def find_matching_annotations(groundTruthAnnotations, predictionAnnotations):
+    matching_annotations = []
+    for gt_annotation in groundTruthAnnotations:
+        for pred_annotation in predictionAnnotations:
+            if gt_annotation.filename == pred_annotation.filename:
+                matching_annotations.append((gt_annotation, pred_annotation))
+                break
+    return matching_annotations
+
+def plot_landmarks(ground_truth_coords, prediction_coords, output_image_path):
     ground_truth_coords = sorted(ground_truth_coords, key=lambda p: (p[0], p[1]))
     prediction_coords = sorted(prediction_coords, key=lambda p: (p[0], p[1]))
 
@@ -114,25 +144,21 @@ def plot_landmarks(ground_truth_coords, prediction_coords):
     plt.legend()
     plt.grid()
     plt.axis('equal')
-    plt.show()
+    plt.savefig(output_image_path)
+    plt.close()
 
 
 def main():
-    # annotationFile = './annotation/via_project_20Nov2026_17h36m_aug.json'
-    # imageAnnotations = read_manual_landmarks(annotationFile)
-    # ground_truth_coords = imageAnnotations[0].coords
-    # print(f'Ground truth coordinates: {ground_truth_coords}')
+    groundTruthAnnotationFile = './annotation/via_project_20Nov2026_17h36m_aug.json'
+    groundTruthAnnotations = read_manual_landmarks(groundTruthAnnotationFile)
+    print(f'Ground truth annotations length: {len(groundTruthAnnotations)}')
 
-    # prediction_coords = read_tps_file('./output/predictions/output_01_Apis_cerana_aug_0.tps')
-    # print(f'Prediction coordinates: {prediction_coords}')
+    predictionAnnotationsFile = './output/predictions/content/annotations.tps'
+    predictionAnnotations = read_tps_file(predictionAnnotationsFile)
+    print(f'Prediction annotations: {len(predictionAnnotations)}')
 
-    # mrse = calculate_mrse(ground_truth_coords, prediction_coords)
-    # print(f'MRSE: {mrse}')
-
-    # plot_landmarks(ground_truth_coords, prediction_coords)
-
-    read_tps_file('./output/predictions/output_01_Apis_cerana_aug_0.tps')
-
+    mrse = calculate_mrse(groundTruthAnnotations, predictionAnnotations)
+    print(f'MRSE: {mrse}')
     
 
 main()
