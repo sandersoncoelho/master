@@ -5,16 +5,9 @@ This function generates a TPS file containing the coordinates of the detected la
 import json
 import os
 import matplotlib.pyplot as plt
+from via_annotation_utils import ImageAnnotation
 
 OUTPUT_METRICS_DIRECTORY = './output/metrics'
-
-class ImageAnnotation:
-    def __init__(self, filename, coords):
-        self.filename = filename
-        self.coords = coords
-
-    def __str__(self):
-        return f'ImageAnnotation(filename={self.filename}, coords={self.coords})'
 
 def read_manual_landmarks(annotationFile):
     annotations = json.load(open(os.path.join('./', annotationFile)))
