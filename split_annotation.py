@@ -18,7 +18,7 @@ def splitAnnotations(annotations, train_ratio=0.8):
     return train_annotations, test_annotations
 
 def main():
-    annotationFile = './annotation/dataset_904.json'
+    annotationFile = './annotation/dataset_904_full.json'
     annotations = readViaAnnotation(annotationFile)
     
     train_annotations, test_annotations = splitAnnotations(annotations, train_ratio=0.8)
