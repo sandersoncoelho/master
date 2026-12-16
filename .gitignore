@@ -19,7 +19,6 @@ json_annotation.py
 keras/
 labelme/
 lib_issues.txt
-main.py
 move_valid_images.py
 obj_npy.zip
 obj_npy/
