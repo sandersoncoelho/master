@@ -1,6 +1,6 @@
-from via_annotation_utils import ImageAnnotation, readJsonAnnotation
+from via_annotation_utils import readViaAnnotation, createViaAnnotation
 
-def split_annotations(annotations, train_ratio=0.8):
+def splitAnnotations(annotations, train_ratio=0.8):
     """
     Split the annotations into training and testing sets.
     
@@ -19,9 +19,11 @@ def split_annotations(annotations, train_ratio=0.8):
 
 def main():
     annotationFile = './annotation/dataset_904.json'
-    annotations = readJsonAnnotation(annotationFile)
+    annotations = readViaAnnotation(annotationFile)
     
-    for annotation in annotations:
-        print(annotation)
+    train_annotations, test_annotations = splitAnnotations(annotations, train_ratio=0.8)
+    
+    createViaAnnotation(train_annotations, './annotation/train_dataset_904.json')
+    createViaAnnotation(test_annotations, './annotation/test_dataset_904.json')
 
 main()
