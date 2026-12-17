@@ -31,5 +31,5 @@ tasks.sh
 tensorflow-unet-labelme/
 tpsdig_annotation/
 ultralytics/
-yolo26_app/
+yolo26
 yolov4-custom.cfg
