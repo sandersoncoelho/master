@@ -1,11 +1,5 @@
-from ultralytics import YOLO
+from utils.file_utils import getFilenames
 
-model = YOLO("yolo26n.pt")
+filenames = getFilenames("/home/sanderson/master/usp/exercicios/dataset/images/train/", ["jpg", "bmp"])
 
-model.train(
-    data="dataset/dataset.yaml",
-    epochs=100,
-    imgsz=640,
-    batch=16,
-    device=0
-)
+print(f"Found {len(filenames)} files:")
