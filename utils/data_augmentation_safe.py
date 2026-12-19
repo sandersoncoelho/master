@@ -3,7 +3,7 @@ import numpy as np
 from PIL import Image
 import imgaug.augmenters as iaa
 from pathlib import Path
-from file_utils import getFilenames
+from utils.file_utils import getFilenames
 
 def load_image(image_path):
     return Image.open(image_path).convert('RGB')

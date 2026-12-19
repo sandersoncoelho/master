@@ -9,13 +9,15 @@ boundingBox.txt
 calculate_hausdorff.py
 darknet/
 data_augmentation.py
+dataset/
 dataset_904/
+dataset_AT_bkp/
+dataset_AT/
 dataset_backup.tar.xz
 deepwing.py
 generate_graphs.py
 image_processing.py
 images/
-json_annotation.py
 keras/
 labelme/
 lib_issues.txt
@@ -30,6 +32,4 @@ skeletonizer.py
 tasks.sh
 tensorflow-unet-labelme/
 tpsdig_annotation/
-ultralytics/
-yolo26
 yolov4-custom.cfg

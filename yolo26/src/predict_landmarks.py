@@ -8,7 +8,7 @@ for each image.
 
 import cv2
 from pathlib import Path
-from file_utils import getFilenames
+from utils.file_utils import getFilenames
 from ultralytics import YOLO
 
 def predict_landmarks(model, image_path, output_directory):
@@ -78,10 +78,10 @@ def main():
     # Load the YOLO model
     model = YOLO("/content/best.pt")
 
-    input_directory = "./images/augmentation"
-    extensions = ["/*.png"]
-    output_directory = "./images/result"
-    output_tps_path = "./output/predictions/annotations.tps"
+    input_directory = "/content/dataset/images/train"
+    extensions = ["jpg", "bmp"]
+    output_directory = "./output/images"
+    output_tps_path = "./output/annotations.tps"
     filenames = getFilenames(input_directory, extensions)
     id=0
     imageAnnotations = []
