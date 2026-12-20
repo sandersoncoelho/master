@@ -41,13 +41,14 @@ def copyImages(annotations, source_dir, dest_dir):
             print(f"Warning: {src_path} does not exist and cannot be copied.")
 
 def main():
-    annotationFile = './annotation/dataset_904_full.json'
+    annotationFile = '/home/sanderson/master/usp/exercicios/annotation/dataset_904_full.json'
     annotations = readViaAnnotation(annotationFile)
     
     train_annotations, test_annotations = splitAnnotations(annotations, train_ratio=0.8)
     
     # createViaAnnotation(train_annotations, './annotation/train_dataset_904.json')
     # createViaAnnotation(test_annotations, './annotation/test_dataset_904.json')
-    copyImages(train_annotations, './dataset_904/all_images', './output/dataset_904/images')
+    # copyImages(train_annotations, './dataset_904/all_images', './output/dataset_904/images')
+    copyImages(test_annotations, '/home/sanderson/master/usp/exercicios/dataset_904/all_images', '/home/sanderson/master/usp/exercicios/output/dataset_904/images')
 
 main()

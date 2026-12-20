@@ -78,13 +78,15 @@ def main():
     # Load the YOLO model
     model = YOLO("/content/best.pt")
 
-    input_directory = "/content/dataset/images/train"
-    extensions = ["jpg", "bmp"]
-    output_directory = "./output/images"
-    output_tps_path = "./output/annotations.tps"
+    input_directory = "/content/dataset/images/test"
+    extensions = ["/*.jpg", "/*.bmp"]
+    output_directory = "/content/output"
+    output_tps_path = "/content/output/annotations.tps"
     filenames = getFilenames(input_directory, extensions)
     id=0
     imageAnnotations = []
+
+    print(f"Found {len(filenames)} images to process.")
 
     for input_image_path in filenames:
         print(f"Processing image: {input_image_path}")
@@ -95,6 +97,3 @@ def main():
     generate_tps(imageAnnotations, output_tps_path)
 
 main()
-        
-# import ultralytics
-# ultralytics.checks()
