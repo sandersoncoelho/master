@@ -33,3 +33,4 @@ tasks.sh
 tensorflow-unet-labelme/
 tpsdig_annotation/
 yolov4-custom.cfg
+weights/
