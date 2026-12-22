@@ -5,16 +5,23 @@ This function generates a TPS file containing the coordinates of the detected la
 import json
 import os
 import matplotlib.pyplot as plt
-from via_annotation_utils import ImageAnnotation
 
-OUTPUT_METRICS_DIRECTORY = './output/metrics'
+OUTPUT_METRICS_DIRECTORY = '/home/sanderson/master/usp/exercicios/output/metrics/experiment_80_20'
+
+class ImageCoords:
+    def __init__(self, filename, coords):
+        self.filename = filename
+        self.coords = coords
+
+    def __str__(self):
+        return f'ImageCoords(filename={self.filename}, coords={self.coords})'
 
 def read_manual_landmarks(annotationFile):
     annotations = json.load(open(os.path.join('./', annotationFile)))
     image_metadata = annotations['_via_img_metadata']
     image_id_list =  annotations['_via_image_id_list']
 
-    imageAnnotations = []
+    imageCoords = []
     for keyFilename in image_id_list:
         filename = image_metadata[keyFilename]['filename']
         regions = image_metadata[keyFilename]['regions']
@@ -28,9 +35,9 @@ def read_manual_landmarks(annotationFile):
                 region['height']))
         # Sort the coordinates by x and then by y
         sorted_coords = sorted(coords, key=lambda p: (p[0], p[1]))
-        imageAnnotations.append(ImageAnnotation(filename, sorted_coords))
+        imageCoords.append(ImageCoords(filename, sorted_coords))
     
-    return imageAnnotations
+    return imageCoords
 
 def get_centroid_coord(x, y, width, height):
     x_center = x + width / 2
@@ -71,8 +78,8 @@ def read_tps_file(tpsFile):
             if i < len(lines) and lines[i].startswith("ID="):
                 i += 1
 
-            # Creating an ImageAnnotation object and adding it to the list
-            annotation = ImageAnnotation(image_filename, coords)
+            # Creating an ImageCoords object and adding it to the list
+            annotation = ImageCoords(image_filename, coords)
             annotations.append(annotation)
 
     sorted_annotations = sorted(annotations, key=lambda a: a.filename)
@@ -142,11 +149,11 @@ def plot_landmarks(ground_truth_coords, prediction_coords, output_image_path):
 
 
 def main():
-    groundTruthAnnotationFile = './annotation/via_project_20Nov2026_17h36m_aug.json'
+    groundTruthAnnotationFile = '/home/sanderson/master/usp/exercicios/annotation/test_dataset_904.json'
     groundTruthAnnotations = read_manual_landmarks(groundTruthAnnotationFile)
     print(f'Ground truth annotations length: {len(groundTruthAnnotations)}')
 
-    predictionAnnotationsFile = './output/predictions/content/annotations.tps'
+    predictionAnnotationsFile = '/home/sanderson/master/usp/exercicios/output/predictions/content/annotations.tps'
     predictionAnnotations = read_tps_file(predictionAnnotationsFile)
     print(f'Prediction annotations: {len(predictionAnnotations)}')
 
