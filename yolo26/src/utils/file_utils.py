@@ -1,25 +1,19 @@
-import glob
+import os
 
-def getFilenames(input_directory, extensions):
+def getFilenames(directory, extensions):
+    '''
+    Get all filenames in a directory with the specified extensions.
+    '''
+    extensions = [ext.lower().lstrip('.') for ext in extensions]
     filenames = []
-    dataset = glob.glob(input_directory)
+   
+    for filename in os.listdir(directory):
+        filepath = os.path.join(directory, filename)
 
-    for index in range(len(dataset)):
-        for extension in extensions:
-            if glob.glob(dataset[index] + extension) != []:
-                filenames.append(glob.glob(dataset[index] + extension))
+        if os.path.isfile(filepath):
+            extension = os.path.splitext(filename)[1].lower().lstrip('.')
 
-    return filenames[0]
+            if extension in extensions:
+                filenames.append(filepath)
 
-# def getFilenames(directory, extensions):
-#    '''
-#    Get all filenames in a directory with the specified extensions.
-#    '''
-#    filenames = []
-
-#    for extension in extensions:
-#       _extension = "*." + extension
-#       if glob.glob(directory + _extension) != []:
-#          filenames += glob.glob(directory + _extension)
-
-#    return filenames
+    return sorted(filenames)

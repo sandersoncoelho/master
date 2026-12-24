@@ -53,7 +53,6 @@ def predict_landmarks(model, image_path, output_directory):
     cv2.imwrite(output_image_path, image)
 
     return sorted_coords
-    # generate_tps(image_path, sorted_coords, 0, "output.tps")
 
 
 def generate_tps(imageAnnotations, output_tps_path):
@@ -79,7 +78,7 @@ def main():
     model = YOLO("/content/best.pt")
 
     input_directory = "/content/dataset/images/test"
-    extensions = ["/*.jpg", "/*.bmp"]
+    extensions = ["jpg", "bmp"]
     output_directory = "/content/output"
     output_tps_path = "/content/output/annotations.tps"
     filenames = getFilenames(input_directory, extensions)

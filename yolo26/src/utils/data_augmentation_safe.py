@@ -66,7 +66,7 @@ def augment_image_safely(image_path, output_dir, n_augmented=10):
 if __name__ == "__main__":
     output_directory = "./output/augmentation"
     input_directory = "./dataset_904/dataset/images/train"
-    extensions = ["/*.jpg", "/*.bmp"]
+    extensions = ["jpg", "bmp"]
     filenames = getFilenames(input_directory, extensions)
 
     for input_image_path in filenames:
